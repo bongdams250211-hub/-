@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>세계 음식 체험 부스</title>
+  <style>
+    body { font-family: 'Arial', sans-serif; text-align: center; background-color: #f9f9f9; }
+    h1 { color: #333; margin-top: 20px; }
+    .menu { margin: 20px; }
+    button { 
+      margin: 10px; padding: 12px 20px; 
+      border: none; border-radius: 12px; 
+      background-color: #ffb347; color: white; 
+      font-size: 16px; cursor: pointer; 
+      transition: 0.3s; 
+    }
+    button:hover { background-color: #ff914d; }
+    .content { 
+      margin-top: 30px; padding: 20px; 
+      border-radius: 15px; background: #fff; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+      display: inline-block; max-width: 400px; 
+      text-align: left;
+    }
+    img { width: 100%; border-radius: 15px; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <h1>🌍 세계 음식 체험 부스</h1>
+  <p>음식을 선택하면 설명과 역사를 볼 수 있어요!</p>
+
+  <div class="menu">
+    <button onclick="showFood('poutine')">🍟 푸틴</button>
+    <button onclick="showFood('baklava')">🍯 바클라바</button>
+    <button onclick="showFood('pastel')">🌽 파스텔 데 초클로</button>
+    <button onclick="showFood('susubukkumi')">🥮 수수부꾸미</button>
+  </div>
+
+  <div id="food" class="content">
+    <p>⬆️ 위의 버튼을 눌러보세요!</p>
+  </div>
+
+  <script>
+    function showFood(dish) {
+      let content = "";
+
+      if (dish === "poutine") {
+        content = `
+          <h2>푸틴 (Poutine)</h2>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Poutine_Montreal.jpg" alt="푸틴">
+          <p><strong>역사:</strong><br>
+          - 1950년대 후반 캐나다 퀘벡 지방에서 등장<br>
+          - 이름은 프랑스어 속어로 ‘엉망진창, 뒤섞인 것’을 의미<br>
+          - 1957년 페르낭 라셴스가 처음 만들었다는 설이 있음<br>
+          - 이후 캐나다 전역을 대표하는 국민 음식으로 발전</p>
+          <p><strong>조리법:</strong><br>
+          1. 감자를 두껍게 썰어 바삭하게 튀김<br>
+          2. 뜨거운 감자 위에 치즈 커드 올림<br>
+          3. 따뜻한 브라운 그레이비 소스를 부어 완성</p>
+        `;
+      } else if (dish === "baklava") {
+        content = `
+          <h2>바클라바 (Baklava)</h2>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Baklava%281%29.png" alt="바클라바">
+          <p><strong>설명:</strong><br>
+          터키와 그리스 등 중동 지역에서 전해 내려온 디저트로, 얇은 반죽 사이에 잘게 다진 견과류와 꿀 또는 시럽을 겹겹이 넣어 만든 달콤하고 바삭한 전통 간식입니다. 
+          오스만 제국 시절 왕궁에서도 즐겨 먹던 고급 디저트로 유명합니다.</p>
+        `;
+      } else if (dish === "pastel") {
+        content = `
+          <h2>파스텔 데 초클로 (Pastel de Choclo)</h2>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Pastel_de_choclo_Chile.jpg" alt="파스텔 데 초클로">
+          <p><strong>설명:</strong><br>
+          안데스 원주민의 옥수수 전통 요리와 스페인 요리가 결합해 탄생한 칠레 대표 음식입니다. 
+          달콤한 옥수수 반죽 위에 간 고기나 닭고기, 양파 등을 넣고 층층이 쌓아 오븐에 구워 파이처럼 완성하는데, 짭조름하면서도 달콤한 맛이 특징입니다.</p>
+        `;
+      } else if (dish === "susubukkumi") {
+        content = `
+          <h2>수수부꾸미</h2>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Susubukkumi.jpg" alt="수수부꾸미">
+          <p><strong>설명:</strong><br>
+          조선시대부터 즐겨 먹던 한국의 전통 떡으로, 수수가루 반죽을 얇게 부쳐 단팥소를 넣고 반달 모양으로 접어 만든 달콤한 디저트입니다. 
+          바삭하면서도 쫄깃한 식감이 특징이며, 명절이나 잔치에서 자주 먹었습니다.</p>
+        `;
+      }
+
+      document.getElementById("food").innerHTML = content;
+    }
+  </script>
+</body>
+</html>
